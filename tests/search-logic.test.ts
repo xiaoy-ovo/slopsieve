@@ -33,6 +33,24 @@ describe('search page helpers', () => {
     expect(isAiOverviewHeading('Overview of AI')).toBe(false);
   });
 
+  it('recognizes localized AI overview headings', () => {
+    expect(isAiOverviewHeading('KI-Übersicht')).toBe(true);
+    expect(isAiOverviewHeading('Aperçu IA')).toBe(true);
+    expect(isAiOverviewHeading("Vue d'ensemble de l'IA")).toBe(true);
+    expect(isAiOverviewHeading('AI による概要')).toBe(true);
+    expect(isAiOverviewHeading('AI 개요')).toBe(true);
+    expect(isAiOverviewHeading('Vista general de IA')).toBe(true);
+    expect(isAiOverviewHeading('Visión general creada por IA')).toBe(true);
+    expect(isAiOverviewHeading('Resumen de IA')).toBe(true);
+    expect(isAiOverviewHeading('Visão geral criada por IA')).toBe(true);
+    expect(isAiOverviewHeading("Panoramica sull'IA")).toBe(true);
+    expect(isAiOverviewHeading('Обзор от ИИ')).toBe(true);
+    expect(isAiOverviewHeading('نظرة عامة بالذكاء الاصطناعي')).toBe(true);
+    expect(isAiOverviewHeading('AI ओवरव्यू')).toBe(true);
+    expect(isAiOverviewHeading('Übersicht über KI')).toBe(false);
+    expect(isAiOverviewHeading('Resumen de noticias')).toBe(false);
+  });
+
   it('finds one result container and avoids swallowing the whole list', () => {
     document.body.innerHTML = `
       <div id="rso">

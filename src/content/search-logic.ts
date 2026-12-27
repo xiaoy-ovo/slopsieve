@@ -2,7 +2,7 @@ import { SEARCH_ENGINE_CONFIG } from './engines';
 import type { SearchEngine } from '../lib/types';
 
 export const AI_OVERVIEW_HEADING =
-  /^(?:ai\s*overview|ai\s*概览|ai\s*摘要|ai\s*摘要由\s*ai\s*生成|ai\s*生成的摘要|ai-generated\s+overview|overview\s+generated\s+by\s+ai|ai\s*回答|ai\s*概览（实验性）)$/i;
+  /^(?:ai\s*overview|ai\s*概览|ai\s*摘要|ai\s*摘要由\s*ai\s*生成|ai\s*生成的摘要|ai-generated\s+overview|overview\s+generated\s+by\s+ai|ai\s*回答|ai\s*概览（实验性）|ki[-\s]*übersicht|aperçu\s*(?:généré\s*par\s*l['’]ia|ia)|vue\s*d['’]ensemble\s*(?:générée?\s*par\s*l['’]ia|par\s*l['’]ia|de\s*l['’]ia)|ai\s*による概要|ai\s*개요|(?:(?:visi[oó]n|vista)\s+general|resumen|descripci[oó]n\s+general)\s+(?:(?:cread[ao]|generad[ao])\s+(?:por|con)\s+(?:la\s+)?ia|de\s+(?:la\s+)?ia)|visão\s+geral\s+(?:(?:criada|gerada)\s+(?:por|com)\s+(?:a\s+)?ia|de\s+(?:a\s+)?ia)|panoramica\s+(?:generata\s+dall['’]ia|sull['’]ia|ia)|обзор\s+(?:от\s+ии|с\s+помощью\s+ии)|نظرة\s+عامة\s+(?:مُ?نشأة\s+)?(?:بالذكاء\s+الاصطناعي|من\s+الذكاء\s+الاصطناعي)|ai\s+ओवरव्यू|ai\s+की\s+मदद\s+से\s+मिला\s+ओवरव्यू)$/i;
 
 export function isAiOverviewHeading(text: string): boolean {
   return AI_OVERVIEW_HEADING.test(text.replace(/\s+/g, ' ').trim());
